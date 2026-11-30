@@ -21,6 +21,17 @@ def test_fit_and_impute(incomplete_data, mechanism):
     assert not np.allclose(draws[0][~obs], draws[1][~obs])  # imputations are random
 
 
+def test_mcar_rejects_zero_training_terms():
+    # Patterns 10 and 01 are incomparable; each column still has variation.
+    X = np.array([[1.0, np.nan], [2.0, np.nan],
+                  [np.nan, 3.0], [np.nan, 4.0]])
+    fit = Emputer("mcar", hidden_dim=8, num_epochs=1, verbose=False)
+    with pytest.raises(ValueError, match="MCAR.*zero valid training terms"):
+        fit.fit(X)
+    assert fit.model is None
+    assert fit.loss_history is None
+
+
 def test_seed_makes_fits_reproducible(incomplete_data):
     _, Xna = incomplete_data
     a = emputation(Xna, "mcar", hidden_dim=8, num_epochs=3, verbose=False, seed=7)

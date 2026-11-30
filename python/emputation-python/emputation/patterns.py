@@ -130,6 +130,9 @@ def mcar_terms(R: np.ndarray) -> TrainingTerms:
     less = strictly_less(patterns)
     candidates = [np.flatnonzero(less[a]) for a in range(len(patterns))]
     rows, pidx = _row_major_terms(inv, candidates)
+    if rows.size == 0:
+        raise ValueError("MCAR created zero valid training terms. At least one observed response "
+                         "pattern must strictly dominate another coordinatewise.")
     mask = (R[rows] == 1) & (patterns[pidx] == 0)
     return TrainingTerms(rows, patterns, pidx, mask, R.shape[0])
 
