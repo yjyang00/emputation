@@ -14,10 +14,11 @@ import numpy as np
 from sklearn.ensemble import RandomForestRegressor
 
 # Terminal-node rules of the two backends of R's missForest for continuous
-# variables: ranger (default since missForest 1.6, min.bucket = 5) and
-# randomForest (missForest <= 1.5, nodesize = 5: nodes of <= 5 cases are
-# not split).
-_BACKENDS = {"ranger": dict(min_samples_leaf=5), "randomForest": dict(min_samples_split=6)}
+# variables: ranger (default since missForest 1.6, min.bucket = 5: leaves of at
+# least 5 cases) and randomForest (missForest <= 1.5, nodesize = 1 for
+# continuous variables, i.e. fully grown trees: only nodes of 1 case are not
+# split; randomForest's own regression default of 5 is overridden).
+_BACKENDS = {"ranger": dict(min_samples_leaf=5), "randomForest": dict(min_samples_split=2)}
 
 
 def missforest_impute(X, m=1, rng=None, maxiter=10, ntree=100, backend="randomForest", n_jobs=None):

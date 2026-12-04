@@ -34,9 +34,10 @@ EMPUTATION = dict(num_epochs=500, lr=1e-4, B=2, hidden_dim=500, num_layer=3, bat
 GAIN = dict(batch_size=128, hint_rate=0.9, alpha=100.0, iterations=1000)
 
 # missForest trees: "randomForest" reproduces missForest <= 1.5 (randomForest,
-# nodesize 5), "ranger" the default backend of missForest >= 1.6 (min.bucket 5).
-# randomForest matches the published MF results (concrete, MCAR 20%: RMSE
-# 0.555 vs 0.557 in the paper; ranger 0.604).
+# nodesize 1 for continuous variables: fully grown trees), "ranger" the default
+# backend of missForest >= 1.6 (min.bucket 5). randomForest matches the
+# published MF results (variant_check.csv, miss20: mean |log ratio| 0.012;
+# ranger 0.131).
 MISSFOREST_BACKEND = "randomForest"
 
 # Variants of two benchmarks whose settings in the original runs are ambiguous
